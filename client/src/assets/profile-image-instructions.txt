@@ -1,0 +1,6 @@
+The portfolio is now configured to use the existing public image asset:
+client/public/images/myimg.png
+
+Refresh the app to render this image in both the hero and about sections.
+
+If you want to use a different image instead, replace this file and keep the same name, or update Hero.jsx/About.jsx to point to a different public image path.
