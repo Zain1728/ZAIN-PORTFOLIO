@@ -1,51 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import useScrollReveal from '../hooks/useScrollReveal';
-
-const stats = [
-  { value: 50, suffix: '+', label: 'Projects' },
-  { value: 30, suffix: '+', label: 'Clients' },
-  { value: 3, suffix: '+', label: 'Years Exp.' },
-];
-
-function AnimatedCounter({ target, suffix }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const counted = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !counted.current) {
-          counted.current = true;
-          let start = 0;
-          const duration = 1500;
-          const startTime = performance.now();
-
-          const animate = (currentTime) => {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.round(eased * target));
-            if (progress < 1) requestAnimationFrame(animate);
-          };
-
-          requestAnimationFrame(animate);
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [target]);
-
-  return (
-    <span ref={ref} className="stats-number">
-      {count}{suffix}
-    </span>
-  );
-}
 
 function About() {
   const reveal = useScrollReveal();
@@ -87,15 +41,6 @@ function About() {
               <li>Proven track record of delivering pixel-perfect client projects</li>
               <li>Committed to clean code, performance &amp; accessibility</li>
             </ul>
-
-            <div className="stats-grid">
-              {stats.map((stat) => (
-                <div className="stats-item" key={stat.label}>
-                  <AnimatedCounter target={stat.value} suffix={stat.suffix} />
-                  <div className="stats-label">{stat.label}</div>
-                </div>
-              ))}
-            </div>
           </motion.div>
         </div>
       </div>
